@@ -1,0 +1,92 @@
+<%- include('partials/header') %>
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-5 gap-3">
+    <div>
+        <h1 class="display-6 fw-bold mb-1">Admin Dashboard</h1>
+        <p class="text-secondary mb-0">Manage and view all viewing appointments across the platform.</p>
+    </div>
+    <div>
+        <span class="badge bg-primary text-white rounded-pill px-4 py-2 fs-6 shadow-sm"><i class="bi bi-calendar3 me-2"></i><%= appointments.length %> Total Appointments</span>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th scope="col" class="py-4 px-4 border-0">Date & Time</th>
+                        <th scope="col" class="py-4 border-0">Item For Sale</th>
+                        <th scope="col" class="py-4 border-0">Buyer Info</th>
+                        <th scope="col" class="py-4 border-0">Message</th>
+                        <th scope="col" class="py-4 px-4 border-0">Status</th>
+                    </tr>
+                </thead>
+                <tbody class="border-top-0 bg-white">
+                    <% if (appointments.length === 0) { %>
+                        <tr>
+                            <td colspan="5" class="text-center py-5 text-muted">
+                                <i class="bi bi-inbox fs-1 d-block mb-3 text-secondary opacity-50"></i>
+                                <h4 class="fw-bold text-secondary">No appointments booked yet.</h4>
+                                <p class="mb-0">When buyers request viewings, they will appear here.</p>
+                            </td>
+                        </tr>
+                    <% } else { %>
+                        <% appointments.forEach(app => { %>
+                            <tr>
+                                <td class="px-4 py-3">
+                                    <div class="fw-bold mb-1"><i class="bi bi-calendar-event text-primary me-2"></i><%= app.date %></div>
+                                    <div class="text-secondary small fw-medium"><i class="bi bi-clock text-secondary me-2"></i><%= app.time %></div>
+                                </td>
+                                <td>
+                                    <a href="/book/<%= app.itemId %>" class="fw-bold text-dark text-decoration-none d-block mb-1"><%= app.itemName %></a>
+                                    <span class="text-muted small">ID: <span class="font-monospace"><%= app.itemId.toString().substring(0, 8) %>...</span></span>
+                                </td>
+                                <td>
+                                    <div class="fw-bold mb-1"><%= app.buyerName %></div>
+                                    <div class="small"><a href="mailto:<%= app.buyerEmail %>" class="text-decoration-none text-secondary"><i class="bi bi-envelope me-1"></i><%= app.buyerEmail %></a></div>
+                                </td>
+                                <td>
+                                    <% if (app.message) { %>
+                                        <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3 fw-semibold" data-bs-toggle="popover" data-bs-trigger="focus" title="Message from <%= app.buyerName %>" data-bs-content="<%= app.message %>">
+                                            <i class="bi bi-chat-text me-1"></i>View
+                                        </button>
+                                    <% } else { %>
+                                        <span class="text-muted fst-italic small bg-light px-2 py-1 rounded">No message</span>
+                                    <% } %>
+                                </td>
+                                <td class="px-4">
+                                    <% if (app.status === 'Pending') { %>
+                                        <span class="badge bg-warning text-dark rounded-pill px-3 py-2 border border-warning fs-xs fw-bold">Pending</span>
+                                    <% } else if (app.status === 'Confirmed') { %>
+                                        <span class="badge bg-success rounded-pill px-3 py-2 border border-success fs-xs fw-bold">Confirmed</span>
+                                    <% } else { %>
+                                        <span class="badge bg-secondary rounded-pill px-3 py-2 border border-secondary fs-xs fw-bold"><%= app.status %></span>
+                                    <% } %>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <% if (appointments.length > 0) { %>
+    <div class="card-footer bg-light border-top-0 py-3 text-center">
+        <span class="text-muted small">Showing all <%= appointments.length %> recorded appointments</span>
+    </div>
+    <% } %>
+</div>
+
+<script>
+    // Initialize popovers
+    document.addEventListener('DOMContentLoaded', function () {
+        var popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'))
+        var popoverList = popoverTriggerList.map(function (popoverTriggerEl) {
+            return new bootstrap.Popover(popoverTriggerEl)
+        })
+    });
+</script>
+
+<%- include('partials/footer') %>

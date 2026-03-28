@@ -1,0 +1,122 @@
+:root {
+    --primary-color: #0d6efd;
+    --secondary-color: #6c757d;
+    --dark-color: #1a1e23;
+    --light-color: #f8f9fa;
+    --bg-color: #f0f2f5;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--dark-color);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Custom Gradients */
+.text-gradient {
+    background: linear-gradient(135deg, #0d6efd 0%, #6610f2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+}
+
+/* Enhancements */
+.shadow-sm {
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.04) !important;
+}
+
+.shadow {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08) !important;
+}
+
+.rounded-4 {
+    border-radius: 1rem !important;
+}
+
+/* Cards */
+.item-card {
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    background: white;
+}
+
+.item-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1) !important;
+}
+
+.description-clamp {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Badges */
+.category-badge-car {
+    background-color: rgba(13, 110, 253, 0.1);
+    color: #0d6efd;
+}
+
+.category-badge-bike {
+    background-color: rgba(25, 135, 84, 0.1);
+    color: #198754;
+}
+
+.category-badge-electronics {
+    background-color: rgba(253, 126, 20, 0.1);
+    color: #fd7e14;
+}
+
+.category-badge-other {
+    background-color: rgba(102, 16, 242, 0.1);
+    color: #6610f2;
+}
+
+/* Form Styling Enhancements */
+.form-control, .form-select {
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: #fff !important;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+}
+
+.btn {
+    transition: all 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    box-shadow: 0 4px 6px rgba(13, 110, 253, 0.2);
+}
+
+.btn-primary:hover {
+    box-shadow: 0 6px 8px rgba(13, 110, 253, 0.3);
+}
+
+.font-weight-semibold {
+    font-weight: 600;
+}
+
+.fs-xs {
+    font-size: 0.75rem;
+}
+
+/* Table Enhancements */
+.table> :not(caption)>*>* {
+    padding: 1rem 0.5rem;
+}

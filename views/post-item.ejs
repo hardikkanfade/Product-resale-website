@@ -1,0 +1,81 @@
+<%- include('partials/header') %>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow border-0 rounded-4 overflow-hidden">
+            <div class="card-header bg-dark text-white p-4 p-md-5 pb-4">
+                <span class="badge bg-primary rounded-pill mb-2 px-3 py-1">Seller Area</span>
+                <h2 class="mb-1 fw-bold display-6">Post an Item for Sale</h2>
+                <p class="mb-0 text-white-50 fs-5">Fill out the details below to list your item on the portal.</p>
+            </div>
+            <div class="card-body p-4 p-md-5">
+                <form action="/post-item" method="POST">
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                            <span class="fw-bold">1</span>
+                        </div>
+                        <h4 class="fw-bold mb-0">Item Details</h4>
+                    </div>
+                    
+                    <div class="row g-4 mb-5">
+                        <div class="col-md-6">
+                            <label for="name" class="form-label fw-semibold text-secondary">Item Name</label>
+                            <input type="text" class="form-control form-control-lg bg-light border-0 px-4" id="name" name="name" required placeholder="e.g. iPhone 13 Pro">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="category" class="form-label fw-semibold text-secondary">Category</label>
+                            <select class="form-select form-select-lg bg-light border-0 px-4" id="category" name="category" required>
+                                <option value="" disabled selected>Select a category</option>
+                                <option value="Car">Car</option>
+                                <option value="Bike">Bike</option>
+                                <option value="Electronics">Electronics</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="price" class="form-label fw-semibold text-secondary">Price ($)</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-0 border-end-0 text-muted ps-4">$</span>
+                                <input type="number" class="form-control form-control-lg bg-light border-0 border-start-0 px-2" id="price" name="price" min="0" required placeholder="500">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="location" class="form-label fw-semibold text-secondary">Location</label>
+                            <input type="text" class="form-control form-control-lg bg-light border-0 px-4" id="location" name="location" required placeholder="e.g. New York, NY">
+                        </div>
+                        <div class="col-12">
+                            <label for="description" class="form-label fw-semibold text-secondary">Description</label>
+                            <textarea class="form-control form-control-lg bg-light border-0 px-4 py-3" id="description" name="description" rows="4" required placeholder="Describe the condition, features, history, etc."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                            <span class="fw-bold">2</span>
+                        </div>
+                        <h4 class="fw-bold mb-0">Seller Details</h4>
+                    </div>
+                    
+                    <div class="row g-4 mb-5">
+                        <div class="col-md-6">
+                            <label for="sellerName" class="form-label fw-semibold text-secondary">Your Name</label>
+                            <input type="text" class="form-control form-control-lg bg-light border-0 px-4" id="sellerName" name="sellerName" required placeholder="John Doe">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="sellerPhone" class="form-label fw-semibold text-secondary">Phone Number</label>
+                            <input type="text" class="form-control form-control-lg bg-light border-0 px-4" id="sellerPhone" name="sellerPhone" required placeholder="+1 234 567 8900">
+                        </div>
+                    </div>
+
+                    <div class="d-grid mt-2">
+                        <button type="submit" class="btn btn-primary btn-lg rounded-pill py-3 fw-bold shadow-sm">
+                            <i class="bi bi-cloud-arrow-up-fill me-2"></i>Post Item Now
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

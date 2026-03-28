@@ -1,0 +1,65 @@
+<%- include('partials/header') %>
+
+<div class="row mb-5 align-items-center">
+    <div class="col-md-7">
+        <h1 class="display-5 fw-bold text-gradient mb-3">Discover Used Items</h1>
+        <p class="text-muted fs-5">Find the perfect pre-owned cars, bikes, electronics, and more directly from sellers.</p>
+    </div>
+    <div class="col-md-5 text-md-end mt-4 mt-md-0">
+        <a href="/post-item" class="btn btn-primary btn-lg rounded-pill px-4 shadow-sm fw-bold">
+            <i class="bi bi-plus-circle-fill me-2 bg-white text-primary rounded-circle px-1"></i>Post Your Item
+        </a>
+    </div>
+</div>
+
+<!-- Filters -->
+<div class="card shadow-sm border-0 rounded-4 mb-5 p-3 filter-card">
+    <div class="d-flex flex-wrap gap-2 justify-content-center">
+        <a href="/" class="btn rounded-pill fw-semibold px-4 <%= !category ? 'btn-dark' : 'btn-outline-dark' %>">All Items</a>
+        <a href="/?category=Car" class="btn rounded-pill fw-semibold px-4 <%= category === 'Car' ? 'btn-dark' : 'btn-outline-dark' %>">Cars</a>
+        <a href="/?category=Bike" class="btn rounded-pill fw-semibold px-4 <%= category === 'Bike' ? 'btn-dark' : 'btn-outline-dark' %>">Bikes</a>
+        <a href="/?category=Electronics" class="btn rounded-pill fw-semibold px-4 <%= category === 'Electronics' ? 'btn-dark' : 'btn-outline-dark' %>">Electronics</a>
+        <a href="/?category=Other" class="btn rounded-pill fw-semibold px-4 <%= category === 'Other' ? 'btn-dark' : 'btn-outline-dark' %>">Other</a>
+    </div>
+</div>
+
+<!-- Listings -->
+<% if (items.length === 0) { %>
+    <div class="text-center py-5">
+        <i class="bi bi-box-seam display-1 text-muted mb-3 d-block opacity-50"></i>
+        <h3 class="text-muted fw-bold">No items found.</h3>
+        <p class="text-secondary mb-4">There are currently no items listed in this category.</p>
+        <a href="/post-item" class="btn btn-outline-primary btn-lg rounded-pill px-4">Be the first to post!</a>
+    </div>
+<% } else { %>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        <% items.forEach(item => { %>
+            <div class="col">
+                <div class="card h-100 shadow-sm border-0 rounded-4 item-card">
+                    <div class="card-header bg-transparent border-0 pt-4 pb-0 d-flex justify-content-between align-items-start">
+                        <span class="badge category-badge-<%= item.category.toLowerCase() %> rounded-pill px-3 py-2 fw-semibold"><i class="bi bi-tag-fill me-1"></i><%= item.category %></span>
+                    </div>
+                    <div class="card-body">
+                        <h4 class="card-title fw-bold mb-1 text-truncate" title="<%= item.name %>"><%= item.name %></h4>
+                        <div class="text-primary fs-3 fw-bolder mb-3">$<%= item.price.toLocaleString() %></div>
+                        
+                        <p class="card-text text-secondary mb-4 description-clamp"><%= item.description %></p>
+                        
+                        <div class="d-flex flex-column gap-2 text-muted small bg-light p-3 rounded-3">
+                            <div class="d-flex"><i class="bi bi-geo-alt-fill me-2 text-danger"></i><span class="text-truncate"><%= item.location %></span></div>
+                            <div class="d-flex"><i class="bi bi-person-circle me-2 text-info"></i><span class="text-truncate"><%= item.sellerName %></span></div>
+                            <div class="d-flex"><i class="bi bi-clock-history me-2 text-secondary"></i><span><%= new Date(item.createdAt).toLocaleDateString() %></span></div>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent border-0 pb-4 pt-0">
+                        <a href="/book/<%= item._id %>" class="btn btn-dark w-100 rounded-pill py-2 fw-bold shadow-sm">
+                            <i class="bi bi-calendar-check me-2"></i>Book Appointment
+                        </a>
+                    </div>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+<% } %>
+
+<%- include('partials/footer') %>
